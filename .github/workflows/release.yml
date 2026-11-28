@@ -1,4 +1,4 @@
-name: Release
+﻿name: Release
 
 on:
   push:
@@ -24,16 +24,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Set up JDK
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: '21'
 
       - name: Set up Gradle
-        uses: gradle/actions/setup-gradle@v4
+        uses: gradle/actions/setup-gradle@v6
 
       # The GitHub-hosted runners ship with the Android SDK; make sure the platform and
       # build tools used by compileSdk 37 are present (AGP can also fetch them itself).
@@ -85,7 +85,7 @@ jobs:
           zip -r "${GITHUB_WORKSPACE}/cinelist-web-js.zip" .
 
       - name: Upload workflow artifacts
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: cinelist-release-${{ steps.version.outputs.version }}
           if-no-files-found: error
@@ -97,7 +97,7 @@ jobs:
 
       - name: Publish GitHub release
         if: github.ref_type == 'tag'
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           name: CineList ${{ steps.version.outputs.version }}
           tag_name: ${{ github.ref_name }}
