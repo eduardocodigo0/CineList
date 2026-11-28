@@ -1,0 +1,7 @@
+# Normalize line endings so Linux CI never sees CRLF (breaks gradlew/wrapper scripts).
+* text=auto eol=lf
+gradlew text eol=lf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.png binary
+*.jar binary
